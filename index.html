@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio | Raj Hipparagi</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- React and ReactDOM (UMD) - Most stable for single file -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <!-- Babel for JSX -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0f172a',    /* Navy */
+                        charcoal: '#1e293b',   /* Charcoal */
+                        muted: '#64748b',      /* Gray-Blue */
+                        accent: '#2563eb',     /* Subtle Blue Accent */
+                        surface: '#f8fafc'     /* Light Gray */
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #ffffff; color: #1e293b; }
+        .shadow-soft { box-shadow: 0 4px 20px -5px rgba(0, 0, 0, 0.05); }
+        .glass-nav { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+        section { padding-top: 5rem; padding-bottom: 5rem; }
+        @media (max-width: 768px) { section { padding-top: 3.5rem; padding-bottom: 3.5rem; } }
+        .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.2.1",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.1/",
+    "react/": "https://aistudiocdn.com/react@^19.2.1/",
+    "react-router-dom": "https://aistudiocdn.com/react-router-dom@^7.10.1",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.556.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect, useMemo, useRef } = React;
+
+        // === CONSTANTS / YOUR DATA ===
+        // To update your site, change the text inside the quotes below.
+        const INITIAL_DATA = {
+            version: "1.0.9",
+            profile: {
+                name: "Raj Hipparagi",
+                title: "Senior Associate & Business Studies Student",
+                tagline: "Global Catalyst driving process optimization, rigor, and deployment with a focus on sustainability.",
+                bio: "I am a master's candidate in International Business with extensive experience in data analysis, operational improvement, and cross-functional collaboration. My background includes tracking performance metrics, identifying inefficiencies, and supporting process optimization in fast-paced international environments.\n\nI am a highly organized, detail-oriented professional eager to contribute to global teams in Marketing, Supply Chain, or Operations. Beyond my professional pursuits, I have a passion for photography, cooking, and team-building activities, bringing a positive and helping attitude to every project.",
+                email: "raj15hipparagi@gmail.com",
+                location: "Lille, France",
+                avatarUrl: "./images/profile-image.jpg",
+                heroImageUrl: "./images/banner-picture.jpg",
+                resumeUrl: "./images/Raj-Hipparagi-website-resume.pdf",
+                socials: {
+                    linkedin: "https://www.linkedin.com/in/raj-hipparagi/",
+                    github: "",
+                },
+                hobbies: ['Photography', 'Cooking', 'Swimming', 'Arts', 'Football', 'Travel', 'Gaming'],
+                interestCards: [
+                    {
+                        id: '1',
+                        title: 'Creative Portfolio',
+                        description: 'Explore my creative journey through photography and artistic expression.',
+                        externalUrl: 'https://www.instagram.com/your-profile',
+                        iconType: 'camera'
+                    },
+                    {
+                        id: '2',
+                        title: 'Global Perspectives',
+                        description: 'Insights from my experiences across diverse cultures and international business environments.',
+                        externalUrl: 'https://linkedin.com/in/raj-hipparagi',
+                        iconType: 'plane'
+                    }
+                ]
+            },
+            skills: [
+                { id: '1', name: 'Microsoft Excel', category: 'Tools', proficiency: 85 },
+                { id: '2', name: 'Power BI', category: 'Tools', proficiency: 60 },
+                { id: '3', name: 'Generative AI', category: 'Technical', proficiency: 90 },
+                { id: '4', name: 'Leadership', category: 'Soft Skills', proficiency: 95 },
+                { id: '5', name: 'English', category: 'Languages', proficiency: 100 },
+                { id: '6', name: 'French', category: 'Languages', proficiency: 30 }
+            ],
+            projects: [
+                {
+                    id: '1',
+                    title: 'PUMA Multi-Channel Marketing',
+                    description: 'A comprehensive brand and market analysis for the "Retail of Tomorrow" framework.',
+                    fullDescription: 'Analyzed brand DNA and market trends for PUMA. Tasked with simulating a brand launch in Nigeria, leading in-depth market research and strategy development.',
+                    technologies: ['Market Research', 'Canva', 'Generative AI'],
+                    skillsGained: ['Strategic Branding', 'Market Analysis', 'Cross-functional Collaboration'],
+                    imageUrl: './images/vs-logo.png', // Victoria's Secret image placeholder as requested
+                    liveUrl: 'https://1drv.ms/p/c/fed99e5742dd5f8d/IQDGKjvXvYggTp-T9CXxh2wHAWO2SZaczzrJfgc2azBhC6c?e=ySCHh7',
+                    featured: true
+                }
+            ],
+            experiences: [
+                {
+                    id: '1',
+                    role: 'Masters in International Business',
+                    organization: 'IÉSEG School of Management',
+                    location: 'Lille, France',
+                    startDate: 'Jan 2025',
+                    endDate: 'Present',
+                    current: true,
+                    description: ['Specializing in Marketing, Supply Chain, and Business Analytics.'],
+                    type: 'Education'
+                },
+                {
+                    id: '2',
+                    role: 'Senior Associate',
+                    organization: 'Inventurus Knowledge Solutions Ltd.',
+                    location: 'Mumbai, India',
+                    startDate: 'Jan 2022',
+                    endDate: 'Nov 2024',
+                    current: false,
+                    description: [
+                        '### Skills & Competencies',
+                        'Financial Acumen: Core accounting entries, Financial revenue cycle, End-to-end refund execution.',
+                        '### Management & Leadership',
+                        'Team Support: Guiding colleagues, Supporting team management, Strategic enablement.'
+                    ],
+                    type: 'Work'
+                }
+            ]
+        };
+
+        // === COMPONENTS ===
+
+        const Icon = ({ name, size = 18, className = "" }) => {
+            const LucideIcon = lucide.icons[name.charAt(0).toUpperCase() + name.slice(1)];
+            return LucideIcon ? <LucideIcon size={size} className={className} /> : null;
+        };
+
+        const Navbar = ({ data, onNav }) => {
+            const [scrolled, setScrolled] = useState(false);
+            useEffect(() => {
+                const handle = () => setScrolled(window.scrollY > 50);
+                window.addEventListener('scroll', handle);
+                return () => window.removeEventListener('scroll', handle);
+            }, []);
+
+            return (
+                <nav className={`fixed top-0 w-full z-50 transition-all duration-300 ${scrolled ? 'glass-nav border-b border-gray-100 py-3 shadow-sm' : 'bg-transparent py-5'}`}>
+                    <div className="max-w-7xl mx-auto px-6 flex justify-between items-center">
+                        <span onClick={() => onNav('home')} className="text-xl font-bold tracking-tight cursor-pointer text-primary">{data.profile.name}</span>
+                        <div className="hidden md:flex items-center space-x-8">
+                            {['About', 'Skills', 'Experience', 'Projects', 'Hobbies', 'Contact'].map(item => (
+                                <button key={item} onClick={() => onNav(item.toLowerCase())} className="text-[12px] font-bold uppercase tracking-widest text-muted hover:text-primary transition-colors">{item}</button>
+                            ))}
+                        </div>
+                    </div>
+                </nav>
+            );
+        };
+
+        const Hero = ({ data, onNav }) => (
+            <section id="home" className="min-h-screen flex items-center bg-white relative overflow-hidden">
+                <div className="absolute top-0 right-0 w-1/3 h-full bg-surface -z-10 skew-x-12 transform origin-top-right"></div>
+                <div className="max-w-7xl mx-auto px-6 w-full flex flex-col lg:flex-row items-center gap-16">
+                    <div className="flex-1 space-y-8">
+                        <span className="text-primary text-xs font-bold uppercase tracking-widest">{data.profile.title}</span>
+                        <h1 className="text-5xl md:text-6xl font-bold text-primary leading-tight">Hi, I'm {data.profile.name.split(' ')[0]}.</h1>
+                        <p className="text-xl text-muted font-light leading-relaxed max-w-xl">{data.profile.tagline}</p>
+                        <div className="flex gap-4">
+                            <button onClick={() => onNav('projects')} className="px-8 py-3 bg-primary text-white rounded-full font-bold text-sm hover:shadow-lg transition-all">View Work</button>
+                            <button onClick={() => onNav('contact')} className="px-8 py-3 border border-gray-200 text-primary rounded-full font-bold text-sm hover:bg-gray-50 transition-all">Get in Touch</button>
+                        </div>
+                    </div>
+                    <div className="flex-1 max-w-md lg:max-w-lg">
+                        <div className="aspect-[4/5] rounded-[2rem] overflow-hidden shadow-soft border-8 border-white bg-gray-100">
+                            <img src={data.profile.heroImageUrl || data.profile.avatarUrl} alt={data.profile.name} className="w-full h-full object-cover" />
+                        </div>
+                    </div>
+                </div>
+            </section>
+        );
+
+        const About = ({ data }) => (
+            <section id="about" className="bg-surface">
+                <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-16">
+                    <div className="lg:col-span-5 space-y-8">
+                        <h2 className="text-3xl font-bold text-primary">About Me</h2>
+                        <div className="space-y-4">
+                            <div className="flex items-center text-muted"><Icon name="map-pin" className="mr-3" /> {data.profile.location}</div>
+                            <div className="flex items-center text-muted"><Icon name="mail" className="mr-3" /> {data.profile.email}</div>
+                            <div className="flex gap-3 pt-2">
+                                {data.profile.socials.linkedin && <a href={data.profile.socials.linkedin} target="_blank" className="p-2 bg-white rounded-full border border-gray-100 text-muted hover:text-primary"><Icon name="linkedin" /></a>}
+                            </div>
+                        </div>
+                        <p className="text-lg text-muted font-light leading-relaxed whitespace-pre-line">{data.profile.bio}</p>
+                        {data.profile.resumeUrl && <a href={data.profile.resumeUrl} className="inline-flex items-center px-6 py-3 bg-primary text-white rounded-full font-bold text-sm">Download CV</a>}
+                    </div>
+                    <div className="lg:col-span-7 bg-white p-10 rounded-[2.5rem] shadow-soft border border-gray-50">
+                        <h3 className="text-xl font-bold mb-8">Education</h3>
+                        <div className="space-y-10">
+                            {data.experiences.filter(e => e.type === 'Education').map(edu => (
+                                <div key={edu.id} className="relative pl-6 border-l-2 border-gray-100">
+                                    <div className="absolute -left-[7px] top-1.5 w-3 h-3 bg-primary rounded-full"></div>
+                                    <h4 className="text-lg font-bold">{edu.role}</h4>
+                                    <p className="text-primary/70 text-sm font-medium">{edu.organization}</p>
+                                    <p className="text-xs text-muted font-bold uppercase mt-1">{edu.startDate} — {edu.endDate}</p>
+                                    <ul className="mt-2 space-y-1">
+                                        {edu.description.map((p, i) => <li key={i} className="text-sm text-muted">{p}</li>)}
+                                    </ul>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </div>
+            </section>
+        );
+
+        const Skills = ({ data }) => {
+            const categories = Array.from(new Set(data.skills.map(s => s.category)));
+            return (
+                <section id="skills" className="bg-white">
+                    <div className="max-w-7xl mx-auto px-6">
+                        <div className="text-center mb-16"><h2 className="text-3xl font-bold mb-4">Expertise</h2><p className="text-muted">Bridging analysis with strategic leadership.</p></div>
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                            {categories.map(cat => (
+                                <div key={cat} className="p-10 rounded-[2rem] border border-gray-100 bg-surface">
+                                    <h4 className="text-xl font-bold mb-6">{cat}</h4>
+                                    <div className="space-y-4">
+                                        {data.skills.filter(s => s.category === cat).map(s => (
+                                            <div key={s.id} className="space-y-1">
+                                                <div className="flex justify-between text-xs font-bold uppercase tracking-wider"><span className="text-primary">{s.name}</span><span className="text-muted">{s.proficiency}%</span></div>
+                                                <div className="h-1 bg-gray-200 rounded-full"><div className="h-full bg-primary" style={{ width: `${s.proficiency}%` }}></div></div>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+            );
+        };
+
+        const Experience = ({ data }) => (
+            <section id="experience" className="bg-surface">
+                <div className="max-w-6xl mx-auto px-6">
+                    <h2 className="text-3xl font-bold text-center mb-16">Professional Journey</h2>
+                    <div className="space-y-10">
+                        {data.experiences.filter(e => e.type === 'Work').map(exp => (
+                            <div key={exp.id} className="bg-white p-10 rounded-[2rem] shadow-soft border border-gray-50 flex flex-col md:flex-row gap-8">
+                                <div className="md:w-1/3">
+                                    <h3 className="text-xl font-bold">{exp.role}</h3>
+                                    <p className="text-primary/70 font-semibold">{exp.organization}</p>
+                                    <p className="text-xs text-muted font-bold uppercase tracking-widest mt-2">{exp.startDate} — {exp.endDate}</p>
+                                    <p className="text-[10px] text-muted uppercase mt-1">{exp.location}</p>
+                                </div>
+                                <div className="md:w-2/3 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4">
+                                    {exp.description.map((p, idx) => {
+                                        const isH = p.startsWith('### ');
+                                        return isH ? <div key={idx} className="col-span-full font-bold text-xs uppercase tracking-widest text-primary pt-2 border-b border-gray-50">{p.replace('### ', '')}</div> 
+                                                   : <div key={idx} className="text-sm text-muted flex"><div className="w-1.5 h-1.5 rounded-full bg-primary/20 mr-2 mt-1.5 shrink-0"></div>{p}</div>
+                                    })}
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </section>
+        );
+
+        const Projects = ({ data }) => {
+            const [sel, setSel] = useState(null);
+            return (
+                <section id="projects" className="bg-white">
+                    <div className="max-w-7xl mx-auto px-6">
+                        <h2 className="text-3xl font-bold mb-16">Selected Work</h2>
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                            {data.projects.map(p => (
+                                <div key={p.id} onClick={() => setSel(p)} className="group cursor-pointer bg-white rounded-[2rem] overflow-hidden border border-gray-100 shadow-soft hover:shadow-lg transition-all">
+                                    <div className="h-60 bg-gray-50 relative">
+                                        <img src={p.imageUrl} className="w-full h-full object-cover grayscale-[30%] group-hover:grayscale-0 transition-all" alt={p.title} />
+                                    </div>
+                                    <div className="p-8">
+                                        <h4 className="text-xl font-bold mb-2">{p.title}</h4>
+                                        <p className="text-muted text-sm line-clamp-2">{p.description}</p>
+                                        <div className="mt-4 flex flex-wrap gap-2">
+                                            {p.technologies.slice(0, 3).map(t => <span key={t} className="px-2 py-0.5 bg-surface text-[10px] font-bold uppercase text-muted rounded">{t}</span>)}
+                                        </div>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                    {sel && (
+                        <div className="fixed inset-0 z-[100] flex items-center justify-center p-6 bg-primary/40 backdrop-blur-sm" onClick={() => setSel(null)}>
+                            <div className="bg-white rounded-[2.5rem] max-w-4xl w-full max-h-[85vh] overflow-y-auto p-10 relative" onClick={e => e.stopPropagation()}>
+                                <button onClick={() => setSel(null)} className="absolute top-6 right-6 p-2 bg-gray-50 rounded-full hover:bg-gray-100"><Icon name="x" /></button>
+                                <h2 className="text-3xl font-bold mb-4">{sel.title}</h2>
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+                                    <div className="space-y-6">
+                                        <p className="text-muted leading-relaxed">{sel.fullDescription}</p>
+                                        <div><h5 className="font-bold text-xs uppercase mb-2">Technologies</h5><div className="flex flex-wrap gap-2">{sel.technologies.map(t => <span key={t} className="px-2 py-1 bg-surface text-[10px] font-bold rounded">{t}</span>)}</div></div>
+                                    </div>
+                                    <div className="space-y-6">
+                                        {sel.skillsGained && <div><h5 className="font-bold text-xs uppercase mb-4">Skills Gained</h5><div className="grid grid-cols-1 gap-2">{sel.skillsGained.map((s, i) => <div key={i} className="flex items-center text-xs font-bold p-3 bg-surface rounded-xl"><Icon name="check-circle" size={14} className="mr-2 text-primary" />{s}</div>)}</div></div>}
+                                        {sel.liveUrl && <a href={sel.liveUrl} className="block w-full text-center py-3 bg-primary text-white rounded-full font-bold">View Live Project</a>}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    )}
+                </section>
+            );
+        };
+
+        const Hobbies = ({ data }) => (
+            <section id="hobbies" className="bg-surface">
+                <div className="max-w-7xl mx-auto px-6 text-center">
+                    <h2 className="text-3xl font-bold mb-16">Beyond the Desk</h2>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8 text-left">
+                        {data.profile.interestCards?.map(card => (
+                            <div key={card.id} className="bg-white p-10 rounded-[2rem] border border-gray-50 shadow-soft group hover:border-primary/20 transition-all">
+                                <div className="w-12 h-12 bg-primary/5 rounded-xl flex items-center justify-center text-primary mb-6"><Icon name={card.iconType} size={24} /></div>
+                                <h4 className="text-xl font-bold mb-2">{card.title}</h4>
+                                <p className="text-muted text-sm mb-4 font-light leading-relaxed">{card.description}</p>
+                                {card.externalUrl && <a href={card.externalUrl} target="_blank" className="text-xs font-bold uppercase tracking-widest text-primary flex items-center">Explore <Icon name="external-link" size={14} className="ml-2" /></a>}
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </section>
+        );
+
+        const Contact = ({ data }) => (
+            <section id="contact" className="bg-primary text-white">
+                <div className="max-w-5xl mx-auto px-6 text-center">
+                    <h2 className="text-4xl font-bold mb-6">Let's Connect.</h2>
+                    <p className="text-white/60 mb-12 max-w-xl mx-auto">Open to discussing strategic partnerships, internship opportunities, or interesting projects.</p>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
+                        <div className="p-8 bg-white/5 border border-white/10 rounded-[2rem] flex items-center">
+                            <Icon name="mail" className="mr-6 text-white/30" size={24} />
+                            <div><p className="text-[10px] font-bold uppercase text-white/40 mb-1">Email</p><p className="text-lg font-medium">{data.profile.email}</p></div>
+                        </div>
+                        <div className="p-8 bg-white/5 border border-white/10 rounded-[2rem] flex items-center">
+                            <Icon name="map-pin" className="mr-6 text-white/30" size={24} />
+                            <div><p className="text-[10px] font-bold uppercase text-white/40 mb-1">Location</p><p className="text-lg font-medium">{data.profile.location}</p></div>
+                        </div>
+                        {data.profile.socials.linkedin && (
+                            <a href={data.profile.socials.linkedin} target="_blank" className="md:col-span-2 p-8 bg-white/5 border border-white/10 rounded-[2rem] flex items-center hover:bg-white/10 transition-all group">
+                                <Icon name="linkedin" className="mr-6 text-white/30" size={24} />
+                                <div className="flex-1"><p className="text-[10px] font-bold uppercase text-white/40 mb-1">LinkedIn</p><p className="text-lg font-medium">Connect on Professional Network</p></div>
+                                <Icon name="arrow-up-right" className="text-white/20 group-hover:text-white transition-colors" />
+                            </a>
+                        )}
+                    </div>
+                </div>
+            </section>
+        );
+
+        const Footer = ({ data }) => (
+            <footer className="py-10 border-t border-gray-100 bg-white">
+                <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center text-center gap-6">
+                    <p className="text-[10px] font-bold uppercase tracking-widest text-muted">&copy; {new Date().getFullYear()} {data.profile.name}.</p>
+                    <div className="flex gap-4">
+                        {data.profile.socials.linkedin && <a href={data.profile.socials.linkedin} className="text-muted hover:text-primary"><Icon name="linkedin" size={16} /></a>}
+                    </div>
+                </div>
+            </footer>
+        );
+
+        // === MAIN APP ===
+
+        const App = () => {
+            const [data, setData] = useState(INITIAL_DATA);
+            
+            // Handle Scrolling
+            const handleNav = (id) => {
+                const el = document.getElementById(id);
+                if (el) el.scrollIntoView({ behavior: 'smooth' });
+            };
+
+            return (
+                <div className="min-h-screen">
+                    <Navbar data={data} onNav={handleNav} />
+                    <Hero data={data} onNav={handleNav} />
+                    <About data={data} />
+                    <Skills data={data} />
+                    <Experience data={data} />
+                    <Projects data={data} />
+                    <Hobbies data={data} />
+                    <Contact data={data} />
+                    <Footer data={data} />
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
